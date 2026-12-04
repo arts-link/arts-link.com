@@ -1,10 +1,10 @@
 <section class="min-h-[88vh] flex flex-col justify-center max-w-6xl mx-auto px-6 py-24">
 
-  <div class="animate-hero delay-100">
-    <p class="text-ember text-xs tracking-[0.3em] uppercase mb-10" aria-hidden="true">Boutique Web Studio · Artists &amp; Bands</p>
-  </div>
-
+  {{/* The eyebrow is part of the h1 so the page's main heading says what the
+       studio is, not only "Built for Artists." It keeps the body font, weight
+       and spacing it had as a separate paragraph, so nothing moves. */}}
   <h1 class="font-display font-light leading-[0.9] text-cream">
+    <span class="block animate-hero delay-100 font-body font-normal text-ember text-xs tracking-[0.3em] uppercase mb-10">Boutique Web Studio · Artists &amp; Bands</span>
     <span class="block animate-hero delay-250 text-[clamp(3.5rem,9vw,8.5rem)]">Built for</span>
     <span class="block animate-hero delay-400 text-[clamp(3.5rem,9vw,8.5rem)] italic text-ember">Artists.</span>
   </h1>
