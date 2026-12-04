@@ -33,6 +33,7 @@ npm run build && npm test
 - SEO: exactly one `<h1>`, one canonical, and a meta description on each indexable page. **Every description is unique.**
 - Every indexable page has **its own** `og:image` card, and `twitter:image` matches `og:image`.
 - JSON-LD is present.
+- Utility pages (thank-you screens, client hub) are noindex with no canonical and absent from `sitemap.xml`; no sitemap URL is noindex; every indexable page has no robots meta.
 - `llms.txt` has a top heading plus Work (at least one project), Services, Blog and Contact sections.
 - **Every internal `href` resolves** to a file in `public/`.
 
@@ -40,7 +41,8 @@ npm run build && npm test
 
 **`tests/cloudflare.test.js`** checks the Workers config and the preview model:
 - `wrangler.jsonc` has the right name, no `main`, `./public`, `404-page`, `auto-trailing-slash` and `"preview_urls": true`.
-- A preview build has no canonical, no `og:url`, no PostHog, has `noindex`, and robots.txt disallows everything with no sitemap.
+- A preview build has no canonical, no `og:url`, no PostHog, has `noindex` — on **every** page, including the worksheet's own page shell — and robots.txt disallows everything with no sitemap.
+- `static/_redirects` rules are well-formed, send the legacy About pages home, and never redirect a page that still builds.
 - A production build keeps canonical and `og:url`, has no `noindex`, allows crawling, lists the sitemap, declares the `Content-Signal`, and still loads PostHog.
 
 **`tests/site-system.test.js`** checks that `docs/site-system.yaml` parses with no errors or warnings (duplicate keys included) and has every top-level section.

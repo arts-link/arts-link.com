@@ -63,6 +63,9 @@ site_system:
         both starting from $1,000, listing the included pages for each.
         All pricing CTAs route to Contact. The Site Rescue box links to
         /services/site-rescue/, the first services detail page (see below).
+        Search title (seo_title): "Websites for Artists & Bands: Services &
+        Pricing"; the visible h1 stays "Services". Work entry type badges
+        link here (New site) and to Site rescue (Rescue).
 
     - name: Site rescue (services detail)
       type: Collector
@@ -138,7 +141,8 @@ site_system:
         document. Collects contact details, a media inventory, condition, why
         now, what there is to work from when identifying people, desired
         outcome, and budget range, then posts to Formspree and lands on
-        /archive-worksheet/thanks/. Copy sets expectations up front — free
+        /archive-worksheet/thanks/ (noindex and out of the sitemap, like
+        /thanks/ and /client-hub/). Copy sets expectations up front — free
         first conversation, typical price range, 3-6 month timeline, originals
         never shipped to Ben, staged approvals. The identification section asks
         what sources exist (family memory, distributed memory, the written

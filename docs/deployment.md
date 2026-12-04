@@ -15,7 +15,7 @@ Vercel is still used elsewhere at Arts-Link. `screenshots.arts-link.com` is a se
 - **An assets-only Worker** (`wrangler.jsonc`, name `arts-link-com`). It has no `main`, so no code runs per request and `public/` is served straight from the edge.
   - `html_handling: auto-trailing-slash` serves Hugo's `/about/index.html` at `/about/`.
   - `not_found_handling: 404-page` serves `public/404.html` with a real 404 status.
-  - `_redirects` and `_headers` would still be honoured, but none exist today.
+  - `static/_redirects` is honoured by the assets runtime (no Worker script needed). It sends the legacy `/about/` pages home with a 301; `tests/cloudflare.test.js` checks each rule's shape. A malformed line is dropped silently (wrangler only logs a count), so check new rules under `npm run cf:dev` with `curl -I`. There is no `_headers` file.
 - **Workers Builds** is Cloudflare's own CI. It connects through the Cloudflare GitHub App, runs `scripts/cf-build.sh` on Cloudflare's infrastructure, and keeps its own history under **Workers & Pages → `arts-link-com` → Deployments**. **Nothing in `.github/workflows/` deploys to Cloudflare.**
 - `npm run cf:deploy` deploys by hand from a laptop. Those versions show as "Manually deployed" with no branch.
 
