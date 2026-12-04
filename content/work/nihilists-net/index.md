@@ -15,7 +15,7 @@ weight = 2
 
 Elisha Shapiro—the self-described LA Freak—is a Los Angeles conceptual artist whose nihilism has taken the form of the Nihilist Olympics, the National Nihilist Party, the Nihilism Expo, a television show, and an international film festival. His memoir, [*LA Freak*](https://link.amazon/A0iMl5PxF), looks back at the rebellious, alternative Los Angeles that shaped him. Since the late 1990s, **Nihilists’ Corner** has been the work’s home online: a hand-built maze of art, images, provocations, festival programs, political campaigns, and newsletters.
 
-By 2026, the work was still alive but the infrastructure around it was failing. Elisha’s longtime hosting company had been absorbed into a larger provider, support had deteriorated, the visitor statistics had stopped working, and the server held years of duplicate folders and files he did not recognize. His own copies were out of date. With another annual hosting bill approaching, he needed someone to get the site somewhere safe.
+By 2026, the work was still alive but the infrastructure around it was failing. Elisha’s longtime hosting company had been absorbed into a larger provider, support had deteriorated, the visitor statistics had stopped working, and the server held years of duplicate folders and files he did not recognize. His own copies were out of date. With another annual hosting bill approaching, he needed someone to [get the site somewhere safe](/services/site-rescue/).
 
 The assignment was never to redesign it. The site’s raw, early-web appearance is part of the artwork. Making it conventionally modern would have erased the very thing worth preserving.
 

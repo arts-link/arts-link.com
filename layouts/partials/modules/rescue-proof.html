@@ -18,7 +18,10 @@
     <li class="bg-ink p-6 flex flex-col">
       {{ with .Resources.GetMatch "screenshot*" }}
       {{- $thumb := .Fill "480x270 Top" }}
-      <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy" decoding="async" class="w-full h-auto aspect-[2/1] object-cover object-top mb-5 border border-cream/10">
+      <picture class="block">
+        <source type="image/webp" srcset="{{ ($thumb.Process "webp q75").RelPermalink }}">
+        <img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="" loading="lazy" decoding="async" class="w-full h-auto aspect-[2/1] object-cover object-top mb-5 border border-cream/10">
+      </picture>
       {{ end }}
       <p class="text-ember text-xs tracking-widest uppercase mb-3">{{ .Title }}</p>
       {{- if .Params.rescue_problem }}

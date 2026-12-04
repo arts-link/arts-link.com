@@ -2,8 +2,10 @@
 
   {{ partial "modules/hero.html" . }}
 
-  <!-- About -->
-  <section class="border-t border-cream/10">
+  <!-- About. id="about" is the target of the footer's About link and of the
+       legacy /about/ redirects in static/_redirects; scroll-mt clears the
+       sticky header. -->
+  <section id="about" class="border-t border-cream/10 scroll-mt-16">
     <div class="max-w-6xl mx-auto px-6 py-24 grid grid-cols-1 md:grid-cols-3 gap-16 items-start">
 
       <!-- Photo -->
@@ -39,7 +41,7 @@
 
       <!-- Text -->
       <div class="md:col-span-2 space-y-5 pt-2">
-        <p class="text-cream/65 text-xs uppercase tracking-widest mb-6" aria-hidden="true">The studio</p>
+        <p class="text-cream/65 text-xs uppercase tracking-widest mb-6" aria-hidden="true">About</p>
         <p class="font-display text-2xl md:text-3xl text-cream font-light leading-snug mb-8">
           I'm Ben Strawbridge. I build websites for artists and bands. Along with my wife Natalie, we work to create sites that are fast, personal, and permanent.
         </p>

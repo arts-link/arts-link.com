@@ -5,7 +5,7 @@ description = "Screenshot-a-Day is a daily, cross-browser visual history for web
 draft = false
 +++
 
-We spent part of this year building a small piece of software called **Screenshot-a-Day**. Version 0.1.0 went out on Saturday. 0.1.1 followed two days later. Both are free and open source. You can [see a gallery it produced](https://screenshots.arts-link.com/) or [read the source](https://github.com/arts-link/screenshot-a-day).
+We spent part of this year building a small piece of software called **[Screenshot-a-Day](/work/screenshot-a-day/)**. Version 0.1.0 went out on Saturday. 0.1.1 followed two days later. Both are [free and open source](/blog/open-source-and-ryder/). You can [see a gallery it produced](https://screenshots.arts-link.com/) or [read the source](https://github.com/arts-link/screenshot-a-day).
 
 It photographs a website once a day and keeps a record of every picture.
 
@@ -63,7 +63,7 @@ There are services that do a version of this. We looked at them carefully, and t
 
 The first is cost that scales the wrong way. They charge per site watched and per day of history kept, monthly, forever. The bill grows in exactly the dimension the tool is supposed to be good at. Something that gets more useful the longer it runs shouldn't get more expensive the longer it runs.
 
-The second is even more important. Using one of those services would mean the visual record of a site is stored in another company's account, under their retention policy, on their terms. If they change their pricing, or their storage limits, or go out of business, the record goes with them. That is the same failure we spend most of our time rescuing people from.
+The second is even more important. Using one of those services would mean the visual record of a site is stored in another company's account, under their retention policy, on their terms. If they change their pricing, or their storage limits, or go out of business, the record goes with them. That is the same failure we spend most of our time [rescuing people from](/services/site-rescue/).
 
 Screenshot-a-Day runs on hardware we own. Nothing about it depends on a paid subscription.
 

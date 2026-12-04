@@ -121,7 +121,7 @@ These live in `layouts/partials/modules/`. Check here before writing new markup.
 | Module | Used on | Notes |
 |---|---|---|
 | `hero.html` | Home | Eyebrow, headline, sub, and a CTA (`CTA Click`, `location: hero`). |
-| `project-card.html` | Home, Work | Screenshot, name, type badge (rescue / open source), `client_type`, live link, and "Read story" when `case_study`. Accepts a page or `dict "page" . "sizes" "…"`. |
+| `project-card.html` | Home, Work | Screenshot, name, type badge (rescue / open source), `client_type`, live link, and "Read story" when `case_study`. Accepts a page or a dict: `page`, optional `sizes`, `eager` (true for cards in the first screenful: loads the image at once with `fetchpriority="high"`), and `heading` (`"h2"` or the default `"h3"`, to fit the page outline; styling is unchanged). The Work lists pass `eager` for the first two cards and `heading "h2"`. |
 | `service-block.html` | Home, Services | "What I build": New Site and Site Rescue. |
 | `pricing-section.html` | Services | "What it costs": Artist Site and Band/Musician Site, from $1,000. |
 | `latest-post.html` | Home | Studio notes callout for the newest post. Hides itself when there are no posts. |

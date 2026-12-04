@@ -51,7 +51,7 @@ Clients do not need to care about every command or template. That is my job. But
 
 Open source is not a one-way street. Arts-Link benefits from a public ecosystem of tools, documentation, examples, forum answers, and shared patterns. So we should contribute something back to that ecosystem too.
 
-That is why I created [Ryder](https://github.com/arts-link/ryder), a free Hugo theme by Arts-Link.
+That is why I created [Ryder](https://github.com/arts-link/ryder), [a free Hugo theme by Arts-Link](/work/ryder/).
 
 Ryder is [MIT licensed](https://github.com/arts-link/ryder/blob/main/LICENSE), which means people can use it, modify it, learn from it, and build on top of it with very few restrictions. It is maintained publicly, documented publicly, and built for the kinds of sites Arts-Link cares about: blogs, portfolios, small creative businesses, and independent publishers.
 
@@ -67,7 +67,7 @@ So Ryder packages those foundations and gives them away.
 
 The useful thing about maintaining an open source theme while also building client sites is that the work keeps each side honest.
 
-Client projects reveal what actually matters. Not what sounds impressive in a feature list, but what makes a real site easier to launch, easier to edit, and easier to keep alive. The lessons are often practical: a gallery needs to be simple; metadata should be automatic where possible; analytics should be optional and privacy-conscious; a theme should be extendable without forcing someone to edit the original files.
+Client projects reveal what actually matters. Not what sounds impressive in a feature list, but what makes a real site easier to launch, easier to edit, and easier to keep alive. The lessons are often practical: a gallery needs to be simple; metadata should be automatic where possible; analytics should be optional and privacy-conscious; a theme should be [extendable without forcing someone to edit the original files](/blog/building-whatisverdezul/).
 
 Ryder turns those lessons into public software.
 
@@ -93,4 +93,4 @@ That is the kind of web Arts-Link is here to build.
 
 ---
 
-If you want a portfolio site that is beautiful, fast, and yours to keep, [get in touch](/contact/).
+If you want [a portfolio site](/services/) that is beautiful, fast, and yours to keep, [get in touch](/contact/).

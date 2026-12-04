@@ -9,6 +9,8 @@ case_study = true
 weight = 4
 +++
 
-When Verdèzul was ready to launch, we built them a site they own outright: a custom homepage hero, per-section layouts for music, shows, press, and merch, and a git-based CMS the band edits themselves. No database, no platform lock-in. Every save redeploys the site in about a minute.
+Verdèzul is a Los Angeles hip-hop duo. When they were ready to launch, we built them a site they own outright: a custom homepage hero, per-section layouts for music, shows, press, and merch, and a git-based CMS the band edits themselves. No database, no platform lock-in. Every save redeploys the site in about a minute.
+
+The home page carries the latest release, the next shows and an email signup. The Music page holds the album *Earthtones and Shades of Blue and Green* with streaming and video embeds, merch links out to an external checkout, and the Press page stays hidden until there's a quote to show.
 
 [Read the full story of how we built it →](/blog/building-whatisverdezul/)

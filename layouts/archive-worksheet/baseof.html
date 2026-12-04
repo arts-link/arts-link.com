@@ -14,16 +14,29 @@
     {{- $image = absURL (printf "og/%s.jpg" $key) }}
   {{- end }}
 
+  {{- /* Same robots rules as _default/baseof.html: preview builds assert
+         nothing (noindex, no canonical, no og:url); `noindex` pages stay out
+         of search. */}}
+  {{- $preview := in (slice true "true" "1") site.Params.preview }}
+
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
+  {{- if $preview }}
+  <meta name="robots" content="noindex, nofollow">
+  {{- else if .Params.noindex }}
+  <meta name="robots" content="noindex">
+  {{- else }}
   <link rel="canonical" href="{{ .Permalink }}">
+  {{- end }}
 
   <!-- OG / social -->
   <meta property="og:site_name" content="{{ .Site.Title }}">
   <meta property="og:type" content="website">
   <meta property="og:title" content="{{ $title }}">
   <meta property="og:description" content="{{ $description }}">
+  {{- if not $preview }}
   <meta property="og:url" content="{{ .Permalink }}">
+  {{- end }}
   <meta property="og:image" content="{{ $image }}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
