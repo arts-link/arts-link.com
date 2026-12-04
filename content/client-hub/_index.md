@@ -23,4 +23,7 @@ body = "Your project hub lives at clients.arts-link.com, and the link I emailed 
 # exit that cannot loop is one that leaves the gated hostname entirely.
 back_href = "/contact/"
 back_text = "Get in touch →"
+noindex = true
+[sitemap]
+  disable = true
 +++

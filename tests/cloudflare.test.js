@@ -117,6 +117,21 @@ describe.skipIf(!hasHugo)('preview builds do not impersonate production', () => 
     expect(head).not.toMatch(/g\.arts-link\.com/);
   });
 
+  // Not just the home page: the archive worksheet has its own page shell
+  // (layouts/archive-worksheet/baseof.html), which once shipped a canonical
+  // on previews because it never learned the rule.
+  it('emits no canonical and asks not to be indexed on every page', () => {
+    const pages = (dir) =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? pages(path.join(dir, e.name)) : e.name === 'index.html' ? [path.join(dir, e.name)] : [],
+      );
+    const offenders = pages(out).filter((file) => {
+      const html = fs.readFileSync(file, 'utf8');
+      return /rel=["']?canonical/.test(html) || !/name=["']?robots["']?\s+content=["']noindex/.test(html);
+    });
+    expect(offenders.map((f) => path.relative(out, f))).toEqual([]);
+  });
+
   it('disallows crawling in robots.txt and advertises no sitemap', () => {
     expect(robots).toMatch(/Disallow:\s*\/\s*$/m);
     expect(robots).not.toMatch(/Sitemap:/i);
