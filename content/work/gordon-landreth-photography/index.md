@@ -8,7 +8,7 @@ case_study = true
 weight = 35
 +++
 
-Gordon Landreth was a photographer whose archive spanned six decades — 3,416 scanned family photo album pages. The challenge wasn't displaying the images; it was making them searchable.
+Gordon Landreth was a photographer whose [archive](/blog/family-archive/) spanned six decades — 3,416 scanned family photo album pages. The challenge wasn't displaying the images; it was making them searchable.
 
 Every album page had handwritten captions: names, dates, locations, events. The solution was an OCR pipeline that read those captions and built a search index, so relatives could find specific photographs by typing a name or a place.
 

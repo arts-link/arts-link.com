@@ -104,8 +104,8 @@ One favorite detail: sections with no content remove themselves. There's no Pres
 
 The commit history from the final stretch is full of tiny commits: hero tile size, statement-box padding, background color tuning. That's not indecision; it is a feedback loop. Change, deploy, band reacts, adjust. No big-bang reveal, no three-week silence before an unveiling nobody asked for.
 
-That loop — structured intake, docs before code, an owned theme, boring reliable tools, and a client who can edit their own site — is the system. [Verdèzul's site](https://whatisverdezul.com) is an example of what it can produce.
+That loop — structured intake, [docs before code](/blog/web-systems-adventure-mode/), [an owned theme](/work/ryder/), boring reliable tools, and a client who can edit their own site — is the system. [Verdèzul's site](https://whatisverdezul.com) is [an example](/work/whatisverdezul/) of what it can produce.
 
 ---
 
-If your band needs a website that's fast, beautiful, and actually yours, [get in touch](/contact/).
+If your band needs [a website](/services/) that's fast, beautiful, and actually yours, [get in touch](/contact/).

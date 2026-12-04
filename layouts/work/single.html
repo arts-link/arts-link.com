@@ -11,11 +11,13 @@
     <header class="mb-16">
       <div class="flex flex-wrap items-center gap-3 mb-6">
         {{ if eq .Params.site_type "rescue" }}
-          <span class="text-xs uppercase tracking-widest text-ember border border-ember px-3 py-1">Rescue</span>
+          {{- /* The type badges link to the matching service, so every work entry
+                 routes into Services. Same look as before, plus a hover state. */}}
+          <a href="/services/site-rescue/" data-track-event="Service Detail Click" data-track-props='{"service":"site-rescue","location":"work-badge"}' class="text-xs uppercase tracking-widest text-ember border border-ember px-3 py-1 hover:bg-ember hover:text-ink transition-colors duration-200">Rescue</a>
         {{ else if eq .Params.site_type "open-source" }}
           <span class="text-xs uppercase tracking-widest text-cream bg-cream/10 border border-cream/25 px-3 py-1">Open source</span>
         {{ else }}
-          <span class="text-xs uppercase tracking-widest text-cream/65 border border-cream/10 px-3 py-1">New site</span>
+          <a href="/services/" data-track-event="Service Detail Click" data-track-props='{"service":"new-site","location":"work-badge"}' class="text-xs uppercase tracking-widest text-cream/65 border border-cream/10 px-3 py-1 hover:text-cream hover:border-cream/40 transition-colors duration-200">New site</a>
         {{ end }}
         <span class="text-cream/65 text-sm capitalize">{{ .Params.client_type }}</span>
       </div>
