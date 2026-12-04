@@ -47,7 +47,7 @@ layouts/
 │   ├── header.html footer.html logo.html
 │   ├── page-description.html   one description for meta, OG, Twitter and the card
 │   ├── og-card.html og-card-shell.html
-│   ├── head/json-ld.html       WebSite + LocalBusiness on home, BreadcrumbList on inner pages
+│   ├── head/json-ld.html       WebSite + ProfessionalService (offer catalog) on home; WebPage + BreadcrumbList inside
 │   └── modules/                reusable blocks: check here before writing markup
 └── shortcodes/              cta-button.html, picture.html (both currently empty; see known-debt.md)
 ```
@@ -71,6 +71,7 @@ Theming is done with CSS custom properties, not `dark:` utilities. See [`design-
 
 - `static/js/alpine.min.js` is copied there by `npm ci`. Never edit it.
 - Alpine components are inline `x-data` blocks in templates. The theme toggle in `layouts/partials/footer.html` is the main one; the mobile nav and image galleries are others.
+- Anything that should stay hidden until Alpine starts takes `x-cloak`; `assets/css/main.css` hides `[x-cloak]`. The mobile menu depends on it — without the rule it renders open until the deferred script runs, a large layout shift on phones.
 - An inline script at the top of `<head>` reads `localStorage.theme` and adds `html.light` **before first paint**. It is wrapped in `try` so that blocked storage cannot break the page, and `tests/analytics.test.js` asserts this.
 - `static/js/analytics.js` is the event layer. See [`analytics.md`](analytics.md).
 

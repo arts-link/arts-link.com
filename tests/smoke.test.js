@@ -316,6 +316,39 @@ describe.skipIf(!built)('smoke – SEO: meta description', () => {
   });
 });
 
+// ─── SEO: noindex utility pages and the sitemap ──────────────────────────────
+// Thank-you screens and the client-hub signpost set `noindex = true` and
+// `[sitemap] disable = true`. Every page that asks not to be indexed must also
+// be missing from the sitemap, and must not claim a canonical.
+
+const NOINDEX_PAGES = ['thanks/index.html', 'archive-worksheet/thanks/index.html', 'client-hub/index.html'];
+
+describe.skipIf(!built)('smoke – SEO: noindex and sitemap', () => {
+  const sitemap = () => fs.readFileSync(path.join(PUBLIC, 'sitemap.xml'), 'utf8');
+  const urlFor = (rel) => '/' + rel.replace(/index\.html$/, '');
+
+  it.each(NOINDEX_PAGES)('%s is noindex, has no canonical, and is not in the sitemap', (rel) => {
+    const { document } = readPage(rel).window;
+    expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toMatch(/noindex/);
+    expect(document.querySelector('link[rel="canonical"]')).toBeNull();
+    expect(sitemap()).not.toContain(`${urlFor(rel)}</loc>`);
+  });
+
+  it('no page in the sitemap carries noindex', () => {
+    const locs = [...sitemap().matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
+    expect(locs.length).toBeGreaterThan(0);
+    const noindexed = locs.filter((loc) => {
+      const file = path.join(PUBLIC, loc, 'index.html');
+      return fs.existsSync(file) && /<meta name="?robots"? content="?noindex/.test(fs.readFileSync(file, 'utf8'));
+    });
+    expect(noindexed).toEqual([]);
+  });
+
+  it.each(INDEXABLE_PAGES)('%s is indexable', (rel) => {
+    expect(readPage(rel).window.document.querySelector('meta[name="robots"]')).toBeNull();
+  });
+});
+
 // ─── SEO: og:image ───────────────────────────────────────────────────────────
 
 const ogImage = (rel) =>
@@ -453,7 +486,7 @@ describe.skipIf(!built)('smoke – work filter pages', () => {
     { page: 'work/open-source/index.html', href: '/work/open-source/', label: 'Open source', heading: 'Open Source', type: 'open-source' },
   ];
   const cards = (rel) =>
-    [...readPage(rel).window.document.querySelectorAll('article h3')].map((h) => h.textContent.trim());
+    [...readPage(rel).window.document.querySelectorAll('article :is(h2, h3)')].map((h) => h.textContent.trim());
   const tabs = (rel) =>
     [...readPage(rel).window.document.querySelectorAll('nav[aria-label="Filter work"] a')];
 

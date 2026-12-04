@@ -74,7 +74,7 @@ Keeping a machine-readable system definition — even a simple one — makes it 
 
 ### Collectors are not all the same
 
-A portfolio grid and a long-form article are both Collectors, but they work differently. A hub collector (portfolio, category page) is routing: cards, links, nothing else. Adding prose to it tends to hurt it.
+A portfolio grid and a long-form article are both Collectors, but they work differently. A hub collector ([portfolio](/work/), category page) is routing: cards, links, nothing else. Adding prose to it tends to hurt it.
 
 An article collector like this post needs a summary up top, a body, and a direct CTA at the end. Adding a card grid to it would be noise.
 

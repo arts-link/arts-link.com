@@ -47,8 +47,10 @@
 
     {{ if $projects }}
     <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-      {{ range $projects.ByParam "weight" }}
-        {{ partial "modules/project-card.html" (dict "page" . "sizes" "(max-width: 767px) calc(100vw - 3rem), (max-width: 1151px) calc(50vw - 2.5rem), 536px") }}
+      {{/* The first two cards fill the first screen (two columns from md up),
+           so their images load eagerly. h2 titles follow the page's h1. */}}
+      {{ range $i, $p := $projects.ByParam "weight" }}
+        {{ partial "modules/project-card.html" (dict "page" $p "eager" (lt $i 2) "heading" "h2" "sizes" "(max-width: 767px) calc(100vw - 3rem), (max-width: 1151px) calc(50vw - 2.5rem), 536px") }}
       {{ end }}
     </div>
     {{ else }}

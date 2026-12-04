@@ -48,6 +48,11 @@
   <meta name="description" content="{{ $description }}">
   {{- if $preview }}
   <meta name="robots" content="noindex, nofollow">
+  {{- else if .Params.noindex }}
+  {{- /* Utility pages (thank-you screens, the client hub signpost) set
+         `noindex = true` and `[sitemap] disable = true` in front matter: kept
+         out of search, links still followed, no canonical to contradict it. */}}
+  <meta name="robots" content="noindex">
   {{- else }}
   <link rel="canonical" href="{{ .Permalink }}">
   {{- end }}

@@ -117,6 +117,21 @@ describe.skipIf(!hasHugo)('preview builds do not impersonate production', () => 
     expect(head).not.toMatch(/g\.arts-link\.com/);
   });
 
+  // Not just the home page: the archive worksheet has its own page shell
+  // (layouts/archive-worksheet/baseof.html), which once shipped a canonical
+  // on previews because it never learned the rule.
+  it('emits no canonical and asks not to be indexed on every page', () => {
+    const pages = (dir) =>
+      fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? pages(path.join(dir, e.name)) : e.name === 'index.html' ? [path.join(dir, e.name)] : [],
+      );
+    const offenders = pages(out).filter((file) => {
+      const html = fs.readFileSync(file, 'utf8');
+      return /rel=["']?canonical/.test(html) || !/name=["']?robots["']?\s+content=["']noindex/.test(html);
+    });
+    expect(offenders.map((f) => path.relative(out, f))).toEqual([]);
+  });
+
   it('disallows crawling in robots.txt and advertises no sitemap', () => {
     expect(robots).toMatch(/Disallow:\s*\/\s*$/m);
     expect(robots).not.toMatch(/Sitemap:/i);
@@ -182,5 +197,40 @@ describe.skipIf(!hasHugo)('production builds are unchanged', () => {
   // and blocking AI training is not a reason to leave two search engines.
   it.each(['Baiduspider', 'PetalBot'])('does not block %s, which is a search crawler', (agent) => {
     expect(robots).not.toMatch(new RegExp(`User-agent:\\s*${agent}`));
+  });
+});
+
+// static/_redirects is copied into public/ and parsed by the Workers assets
+// runtime. A malformed line is dropped silently there (wrangler only logs a
+// count), so the shape is checked here.
+describe('static/_redirects', () => {
+  const rules = fs
+    .readFileSync(path.join(ROOT, 'static/_redirects'), 'utf8')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'))
+    .map((l) => l.split(/\s+/));
+
+  it('has rules, each "from to status" with a site-relative target', () => {
+    expect(rules.length).toBeGreaterThan(0);
+    for (const [from, to, status, ...rest] of rules) {
+      expect(rest).toEqual([]);
+      expect(from).toMatch(/^\//);
+      expect(to).toMatch(/^\//);
+      expect(['301', '302', '308']).toContain(status);
+    }
+  });
+
+  it('sends the legacy About pages to the home page About section', () => {
+    const sources = rules.map(([from]) => from);
+    expect(sources).toEqual(expect.arrayContaining(['/about', '/about/', '/about/*']));
+    for (const [from, to] of rules.filter(([from]) => from.startsWith('/about'))) expect(to, from).toBe('/#about');
+  });
+
+  it('never redirects a page the site still builds', () => {
+    for (const [from] of rules) {
+      const dir = from.replace(/\*$/, '').replace(/^\//, '');
+      expect(fs.existsSync(path.join(ROOT, 'content', dir, 'index.md')), from).toBe(false);
+    }
   });
 });

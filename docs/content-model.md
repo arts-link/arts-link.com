@@ -11,12 +11,12 @@ This page covers what lives in `content/`, the front matter each kind of page us
 | `content/_index.md` | ✅ `/` | `layouts/index.html` | Module order is set in `site-system.yaml` → Home. |
 | `content/work/` | ✅ | `layouts/work/` | Page bundles, one per project (see below). |
 | `content/blog/` | ✅ | `layouts/blog/` | Posts, either single files or bundles with images. Each ends in a CTA block unless it sets `hide_cta_block = true`. |
-| `content/services/_index.md` | ✅ | `layouts/services/list.html` | New Site, Site Rescue, and "What it costs". |
+| `content/services/_index.md` | ✅ | `layouts/services/list.html` | New Site, Site Rescue, and "What it costs". `seo_title` ("Websites for Artists & Bands: Services & Pricing") sets the search title; the visible h1 stays "Services". |
 | `content/services/site-rescue/index.md` | ✅ | `layouts/services/single.html` | Services detail page, linked from the Site Rescue box. Front matter: `title`, `description`, `lede`; optional `seo_title` (the `<title>` tag only), `invitation`, `price_note`, `price_from` (feeds Service JSON-LD), `directness`, `closing_title`, `closing_text`, and `proof_count` (how many of the newest rescues, by work `weight`, to show in the proof strip). Each rescue work entry supplies its blurb as `rescue_problem` + `rescue_result` (falls back to `description`). Don't give it a future `date` — Hugo won't publish it. |
 | `content/contact/_index.md` | ✅ | `layouts/contact/list.html` | Converter page. One job, minimal form. |
-| `content/thanks/` | ✅ | `layouts/thanks/list.html` | The Formspree landing page. |
+| `content/thanks/` | ✅ (noindex) | `layouts/thanks/list.html` | The Formspree landing page. |
 | `content/archive-worksheet/` | ✅ (not in nav) | own `baseof` | Family archive intake. Soft launch, linked only from the family archive post. |
-| `content/client-hub/_index.md` | ✅ (not in nav) | `type = "thanks"` | Where Cloudflare Access sends people it refuses. Deliberately does **not** link to the hub; see its comments. |
+| `content/client-hub/_index.md` | ✅ (not in nav, noindex) | `type = "thanks"` | Where Cloudflare Access sends people it refuses. Deliberately does **not** link to the hub; see its comments. |
 | `content/about/`, `features/`, `resources/`, `draft-proposals/` | ❌ | — | `_build` cascade with `render = "never"`. Listed under `pages_cut`. |
 | `content/domain-names/` | ❌ | — | `draft = true`. The footer links to the external domain store instead. |
 
@@ -104,3 +104,15 @@ featured = true                           # shown open on the page; omit to fold
 4. `.Site.Params.description`
 
 `tests/smoke.test.js` **fails if any two indexable pages share a description**. Write a `description` whenever the derived one is weak.
+
+## Keeping a page out of search
+
+Utility pages — the two thank-you screens (`content/thanks/`, `content/archive-worksheet/thanks/`) and the client-hub signpost — set both of these in front matter:
+
+```toml
+noindex = true
+[sitemap]
+  disable = true
+```
+
+`noindex` makes the page shell (`layouts/_default/baseof.html`, and the worksheet's own `layouts/archive-worksheet/baseof.html`) emit `<meta name="robots" content="noindex">` and drop the canonical; `sitemap.disable` keeps it out of `sitemap.xml`. Set both, always: a smoke test fails if a page in the sitemap is noindex. Don't use this on a page you want found.
