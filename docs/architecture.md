@@ -47,7 +47,7 @@ layouts/
 │   ├── header.html footer.html logo.html
 │   ├── page-description.html   one description for meta, OG, Twitter and the card
 │   ├── og-card.html og-card-shell.html
-│   ├── head/json-ld.html       WebSite + LocalBusiness on home, BreadcrumbList on inner pages
+│   ├── head/json-ld.html       WebSite + ProfessionalService (offer catalog) on home; WebPage + BreadcrumbList inside
 │   └── modules/                reusable blocks: check here before writing markup
 └── shortcodes/              cta-button.html, picture.html (both currently empty; see known-debt.md)
 ```
