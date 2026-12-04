@@ -1,44 +1,48 @@
 {{- if .IsHome -}}
+{{- /* Home: the WebSite and the business entity every other block points at
+       (#organization). Built with dict/jsonify so values are escaped.
+       ProfessionalService (a LocalBusiness subtype) because the studio works
+       remotely: no street address or geo, and areaServed is the country. The
+       offer catalog mirrors the pricing cards on Services; Site rescue points
+       at the Service its own page defines rather than describing it twice. */ -}}
+{{- $org := printf "%s#organization" .Site.BaseURL }}
+{{- $email := .Site.Params.author.email }}
+{{- $from1000 := dict "@type" "PriceSpecification" "minPrice" 1000 "priceCurrency" "USD" }}
+{{- $offers := slice
+      (dict "@type" "Offer"
+        "itemOffered" (dict "@type" "Service" "name" "Artist Site" "serviceType" "Portfolio website")
+        "priceSpecification" $from1000)
+      (dict "@type" "Offer"
+        "itemOffered" (dict "@type" "Service" "name" "Band & Musician Site" "serviceType" "Band website")
+        "priceSpecification" $from1000) }}
+{{- with site.GetPage "/services/site-rescue" }}
+  {{- $offers = $offers | append (dict "@type" "Offer" "itemOffered" (dict "@id" (printf "%s#service" .Permalink))) }}
+{{- end }}
+{{- $graph := slice
+      (dict
+        "@type" "WebSite"
+        "@id" (printf "%s#website" .Site.BaseURL)
+        "url" .Site.BaseURL
+        "name" .Site.Title
+        "description" .Site.Params.description
+        "publisher" (dict "@id" $org))
+      (dict
+        "@type" "ProfessionalService"
+        "@id" $org
+        "name" "Arts-Link"
+        "url" .Site.BaseURL
+        "description" .Site.Params.description
+        "image" (absURL "og/home.jpg")
+        "logo" (dict "@type" "ImageObject" "url" (absURL "images/logo/arts-link-colors.webp"))
+        "email" $email
+        "founder" (dict "@type" "Person" "name" "Ben Strawbridge" "email" $email)
+        "address" (dict "@type" "PostalAddress" "addressLocality" "Los Angeles" "addressRegion" "CA" "addressCountry" "US")
+        "areaServed" (dict "@type" "Country" "name" "United States")
+        "contactPoint" (dict "@type" "ContactPoint" "email" $email "contactType" "customer service")
+        "knowsAbout" (slice "Portfolio websites for artists" "Band and musician websites" "Website rescue and migration")
+        "hasOfferCatalog" (dict "@type" "OfferCatalog" "name" "Websites for artists and bands" "itemListElement" $offers)) }}
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "{{ .Site.BaseURL }}#website",
-      "url": "{{ .Site.BaseURL }}",
-      "name": "{{ .Site.Title }}",
-      "description": "{{ .Site.Params.description }}"
-    },
-    {
-      "@type": "LocalBusiness",
-      "@id": "{{ .Site.BaseURL }}#organization",
-      "name": "Arts-Link",
-      "url": "{{ .Site.BaseURL }}",
-      "description": "{{ .Site.Params.description }}",
-      "founder": {
-        "@type": "Person",
-        "name": "Ben Strawbridge",
-        "email": "{{ .Site.Params.author.email }}"
-      },
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Los Angeles",
-        "addressRegion": "CA",
-        "addressCountry": "US"
-      },
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "{{ .Site.Params.author.email }}",
-        "contactType": "customer service"
-      },
-      "logo": {
-        "@type": "ImageObject",
-        "url": "{{ "images/logo/arts-link-colors.webp" | absURL }}"
-      }
-    }
-  ]
-}
+{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify (dict "indent" "  ") | safeJS }}
 </script>
 {{- else -}}
 {{- /* Every other page: a WebPage and a breadcrumb that follows the page's real
