@@ -106,6 +106,13 @@ html.theme-transitioning *::after {
     border-color 0.35s ease !important;
 }
 
+/* Alpine removes x-cloak once it initialises. Without this rule the mobile
+   menu (layouts/partials/header.html) shows open until then — a ~250px layout
+   shift on slow phones — and stays open for anyone without JavaScript. */
+[x-cloak] {
+  display: none !important;
+}
+
 @layer utilities {
   /* Film grain overlay */
   .grain {
