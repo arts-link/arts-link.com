@@ -221,9 +221,10 @@ describe('static/_redirects', () => {
     }
   });
 
-  it('sends the legacy About pages home', () => {
+  it('sends the legacy About pages to the home page About section', () => {
     const sources = rules.map(([from]) => from);
     expect(sources).toEqual(expect.arrayContaining(['/about', '/about/', '/about/*']));
+    for (const [from, to] of rules.filter(([from]) => from.startsWith('/about'))) expect(to, from).toBe('/#about');
   });
 
   it('never redirects a page the site still builds', () => {
