@@ -453,7 +453,7 @@ describe.skipIf(!built)('smoke – work filter pages', () => {
     { page: 'work/open-source/index.html', href: '/work/open-source/', label: 'Open source', heading: 'Open Source', type: 'open-source' },
   ];
   const cards = (rel) =>
-    [...readPage(rel).window.document.querySelectorAll('article h3')].map((h) => h.textContent.trim());
+    [...readPage(rel).window.document.querySelectorAll('article :is(h2, h3)')].map((h) => h.textContent.trim());
   const tabs = (rel) =>
     [...readPage(rel).window.document.querySelectorAll('nav[aria-label="Filter work"] a')];
 

@@ -41,7 +41,7 @@
       <figure class="mb-16 -mx-6 md:-mx-20">
         <picture>
           <source srcset="{{ $webp.RelPermalink }}" type="image/webp">
-          <img src="{{ $img.RelPermalink }}" alt="{{ $.Title }}" class="w-full" loading="lazy">
+          <img src="{{ $img.RelPermalink }}" alt="{{ $.Title }}" width="{{ $img.Width }}" height="{{ $img.Height }}" class="w-full h-auto" loading="eager" fetchpriority="high">
         </picture>
       </figure>
     {{ end }}
