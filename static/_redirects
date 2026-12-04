@@ -1,0 +1,9 @@
+# Served by the Workers assets runtime (wrangler.jsonc has no Worker script;
+# _redirects is parsed by the assets layer itself). See docs/deployment.md.
+#
+# Legacy About pages. /about/, /about/mission/ and /about/nerds/ existed on an
+# earlier version of the site and still get search visits; the home page now
+# carries the About module.
+/about     /  301
+/about/    /  301
+/about/*   /  301

@@ -199,3 +199,37 @@ describe.skipIf(!hasHugo)('production builds are unchanged', () => {
     expect(robots).not.toMatch(new RegExp(`User-agent:\\s*${agent}`));
   });
 });
+
+// static/_redirects is copied into public/ and parsed by the Workers assets
+// runtime. A malformed line is dropped silently there (wrangler only logs a
+// count), so the shape is checked here.
+describe('static/_redirects', () => {
+  const rules = fs
+    .readFileSync(path.join(ROOT, 'static/_redirects'), 'utf8')
+    .split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !l.startsWith('#'))
+    .map((l) => l.split(/\s+/));
+
+  it('has rules, each "from to status" with a site-relative target', () => {
+    expect(rules.length).toBeGreaterThan(0);
+    for (const [from, to, status, ...rest] of rules) {
+      expect(rest).toEqual([]);
+      expect(from).toMatch(/^\//);
+      expect(to).toMatch(/^\//);
+      expect(['301', '302', '308']).toContain(status);
+    }
+  });
+
+  it('sends the legacy About pages home', () => {
+    const sources = rules.map(([from]) => from);
+    expect(sources).toEqual(expect.arrayContaining(['/about', '/about/', '/about/*']));
+  });
+
+  it('never redirects a page the site still builds', () => {
+    for (const [from] of rules) {
+      const dir = from.replace(/\*$/, '').replace(/^\//, '');
+      expect(fs.existsSync(path.join(ROOT, 'content', dir, 'index.md')), from).toBe(false);
+    }
+  });
+});
